@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy • AI Text Improver</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial, sans-serif;
+        margin: 24px;
+        max-width: 800px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      p,
+      li {
+        line-height: 1.6;
+      }
+      code {
+        padding: 2px 6px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Privacy Policy</h1>
+    <p>
+      This extension processes text you provide to generate improved versions.
+      Your text is handled as follows:
+    </p>
+    <ul>
+      <li>
+        <strong>Ollama Integration:</strong> This extension communicates
+        directly with your local Ollama instance (typically at
+        <code>http://localhost:11434</code>). Text data is sent to your local
+        Ollama API for processing. No data is sent to external cloud servers
+        unless you have configured Ollama to do so.
+      </li>
+      <li>
+        <strong>History:</strong> Conversation history is stored locally in your
+        browser using <code>chrome.storage.local</code>. You can clear this
+        history at any time from the extension interface.
+      </li>
+    </ul>
+    <p>
+      The extension requires permission to access
+      <code>http://localhost:11434</code> to function. Your text inputs and the
+      AI responses are stored only on your local machine.
+    </p>
+    <p>
+      No tracking, analytics, or third-party data sharing is implemented by this
+      extension.
+    </p>
+  </body>
+</html>

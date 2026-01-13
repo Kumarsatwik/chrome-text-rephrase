@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Writer • Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      body {
+        width: auto;
+        min-height: 100vh;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+      }
+      .page {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .card {
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        box-shadow: var(--shadow-md);
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .input {
+        width: 100%;
+        padding: 10px 12px;
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        color: var(--text-main);
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 1px var(--primary-color);
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 16px;
+      }
+      .save-status {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="card">
+        <div class="field">
+          <label for="groqModelInput">Model name</label>
+          <input
+            id="groqModelInput"
+            class="input"
+            type="text"
+            placeholder="e.g. llama-3.3-70b-versatile"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field">
+          <label for="groqApiKeyInput">Groq API key</label>
+          <input
+            id="groqApiKeyInput"
+            class="input"
+            type="password"
+            placeholder="gsk_..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="row">
+          <button id="saveBtn" class="primary-btn" type="button">Save</button>
+          <div id="saveStatus" class="save-status"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>
