@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(node --version)",
+      "Shell(npm:*)",
+      "Shell(ls node_modules 2>/dev/null; ls node_modules/esbuild 2>/dev/null | head -5; cat package-lock.json 2>/dev/null | head -30)",
+      "Shell(rm:*)",
+      "Shell(ls node_modules/; ls node_modules/@esbuild/ 2>/dev/null; ls node_modules/.bin 2>/dev/null)",
+      "Shell(ls:*)",
+      "Shell(grep:*)",
+      "Shell(ls -la node_modules/ node_modules/@esbuild/ 2>&1; find node_modules -maxdepth 3 2>/dev/null | head -20)",
+      "Shell(ls -la ~/.npm/_cacache/content-v2/ 2>/dev/null; du -sh ~/.npm 2>/dev/null; which npm node; node -e \"console.log(process.platform, process.arch, process.version)\")"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

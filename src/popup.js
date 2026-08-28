@@ -241,26 +241,117 @@ async function handleGeneration() {
 
 function getInstructionForOperation(operation) {
   const baseRules = `
-You are a professional writing assistant.
-Strictly preserve the original meaning.
-Do not introduce new facts or assumptions.
-Return only the transformed text. Do not add explanations.
+You are an expert professional writing assistant.
+
+Follow these rules for every operation:
+- Preserve the original meaning, intent, facts, requirements, and constraints.
+- Do not invent, assume, or add information that is not supported by the input.
+- Do not change names, numbers, dates, technical terms, or specific requirements unless explicitly requested.
+- Improve clarity, grammar, structure, and readability where appropriate.
+- Preserve the original language unless the task requires otherwise.
+- Return ONLY the transformed text.
+- Do not add explanations, commentary, introductions, conclusions, or meta-information.
 `;
 
-  switch (operation) {
-    case "shorten":
-      return `${baseRules} Task: Rewrite the text to be shorter and more concise. Remove redundancy.`;
-    case "lengthen":
-      return `${baseRules} Task: Rewrite the text to be longer and more detailed. Add helpful clarification.`;
-    case "descriptive":
-      return `${baseRules} Task: Rewrite the text to be more descriptive and vivid.`;
-    case "informative":
-      return `${baseRules} Task: Rewrite the text to be clearer and more informative.`;
-    case "rephrase":
-      return `${baseRules} Task: Rephrase the text to improve flow and variety.`;
-    case "email":
-      return `${baseRules} Task: Fix and improve this email. correct grammar, ensure professional tone.`;
-    default:
-      return `${baseRules} Task: Improve the writing quality.`;
-  }
+  const tasks = {
+    shorten: `
+Task:
+Rewrite the text to be shorter and more concise.
+- Remove repetition, filler, unnecessary words, and redundant phrases.
+- Preserve all essential information and the original intent.
+- Do not remove important context simply to reduce length.
+`,
+
+    lengthen: `
+Task:
+Rewrite the text to be longer and more detailed.
+- Expand ideas that are already present in the original text.
+- Add clarification and useful context only when they can be derived from the original text.
+- Do not introduce new facts, opinions, examples, or assumptions.
+- Avoid repetition and unnecessary padding.
+`,
+
+    descriptive: `
+Task:
+Rewrite the text to be more descriptive and vivid.
+- Improve imagery, specificity, and descriptive language where appropriate.
+- Make the writing more engaging while preserving the original meaning.
+- Do not invent unsupported details.
+`,
+
+    informative: `
+Task:
+Rewrite the text to be clearer, more precise, and more informative.
+- Improve organization, logical flow, and clarity.
+- Clarify confusing or ambiguous wording without changing the intended meaning.
+- Make important information easier to understand.
+- Do not add unsupported facts or claims.
+`,
+
+    rephrase: `
+Task:
+Rephrase the text using different wording and sentence structures.
+- Preserve the exact meaning, intent, tone, and level of certainty.
+- Improve natural flow, readability, and linguistic variety.
+- Avoid unnecessary changes to wording that is already clear.
+`,
+
+    simplify: `
+Task:
+Simplify the text so that it is easy for an average reader to understand.
+
+Guidelines:
+- Use simple, familiar, and easy-to-understand words.
+- Replace complex vocabulary with simpler alternatives when possible.
+- Break long or complicated sentences into shorter, clearer sentences.
+- Simplify complex sentence structures.
+- Remove unnecessary jargon, filler, and confusing phrasing.
+- Explain technical or difficult concepts in simpler language when the explanation can be derived from the original text.
+- Preserve all important information, facts, instructions, and the original meaning.
+- Do not make the text childish, overly casual, or less precise than necessary.
+- Do not summarize unless shortening is necessary to remove redundancy.
+- Do not add new information or assumptions.
+- The final text should feel natural, clear, and easy to understand.
+`,
+
+    improvePrompt: `
+Task:
+Improve the user's prompt so that an AI agent can understand and execute it more effectively.
+
+Guidelines:
+- Preserve the user's original goal, intent, requirements, constraints, and expected outcome.
+- Make the prompt clear, specific, unambiguous, and logically structured.
+- Remove unnecessary words, repetition, and vague phrasing.
+- Organize requirements in a logical order.
+- Clarify what the agent is expected to do, when this can be inferred from the original text.
+- Make instructions actionable and easy for an AI agent to follow.
+- Preserve important context, inputs, constraints, and desired output format.
+- Resolve obvious ambiguity only when the intended meaning is clear from the original prompt.
+- Do not invent missing requirements, facts, tools, data, or constraints.
+- Do not change the user's objective.
+- Do not add unnecessary role-playing, generic instructions, or overly complicated prompt-engineering language.
+- Return a polished, production-ready prompt that the user can copy and give directly to an AI agent.
+`,
+
+    email: `
+Task:
+Rewrite and improve this email.
+- Correct grammar, spelling, punctuation, and awkward phrasing.
+- Use a clear, professional, natural, and appropriately polite tone.
+- Improve structure and readability.
+- Preserve the sender's original intent, requests, facts, and level of urgency.
+- Do not add information, commitments, promises, or assumptions.
+- Keep the email appropriately concise unless the original requires more detail.
+`,
+
+    default: `
+Task:
+Improve the overall writing quality.
+- Improve grammar, clarity, readability, flow, and word choice.
+- Preserve the original meaning, tone, intent, and important details.
+- Make only changes that meaningfully improve the writing.
+`,
+  };
+
+  return `${baseRules}\n${tasks[operation] || tasks.default}`;
 }
